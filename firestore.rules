@@ -1,0 +1,130 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'plan', 'credits', 'role'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'plan', 'credits', 'preferredLanguage', 'preferredTheme', 'role', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.plan in ['free', 'plus', 'pro', 'premium', 'business', 'enterprise']
+        && data.credits is number && data.credits >= 0
+        && data.role in ['user', 'admin']
+        && (!('email' in data) || (data.email is string && data.email.size() <= 200))
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && (!('preferredLanguage' in data) || data.preferredLanguage in ['en', 'zh', 'ms', 'ta'])
+        && (!('preferredTheme' in data) || data.preferredTheme in ['dark', 'light']);
+    }
+
+    function isValidConversation(data) {
+      return data.keys().hasAll(['ownerId', 'title', 'messageCount'])
+        && data.keys().hasOnly(['ownerId', 'title', 'style', 'language', 'messageCount', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.messageCount is number && data.messageCount >= 0 && data.messageCount <= 5000
+        && (!('style' in data) || (data.style is string && data.style.size() <= 40))
+        && (!('language' in data) || (data.language is string && data.language.size() <= 12));
+    }
+
+    function isValidMessage(data) {
+      return data.keys().hasAll(['ownerId', 'role', 'content'])
+        && data.keys().hasOnly(['ownerId', 'role', 'content', 'provider', 'model', 'createdAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.role in ['user', 'assistant', 'system']
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 60000
+        && (!('provider' in data) || (data.provider is string && data.provider.size() <= 80))
+        && (!('model' in data) || (data.model is string && data.model.size() <= 120));
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll(['ownerId', 'kind', 'title', 'payload'])
+        && data.keys().hasOnly(['ownerId', 'kind', 'title', 'summary', 'payload', 'createdAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.kind in ['app', 'game', 'document', 'research', 'svg']
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.payload is string && data.payload.size() <= 400000
+        && (!('summary' in data) || (data.summary is string && data.summary.size() <= 2000));
+    }
+
+    function isValidTicket(data) {
+      return data.keys().hasAll(['ownerId', 'category', 'subject', 'message', 'status'])
+        && data.keys().hasOnly(['ownerId', 'category', 'subject', 'message', 'status', 'createdAt'])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.category in ['support', 'bug', 'feature', 'billing', 'privacy']
+        && data.subject is string && data.subject.size() >= 3 && data.subject.size() <= 160
+        && data.message is string && data.message.size() >= 10 && data.message.size() <= 4000
+        && data.status in ['open', 'reviewing', 'resolved'];
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId) && isOwner(userId) && isValidUser(incoming()) && incoming().role == 'user' && incoming().plan == 'free' && incoming().credits == 100;
+      allow update: if isValidId(userId) && isOwner(userId) && isValidUser(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'preferredLanguage', 'preferredTheme', 'updatedAt']);
+      allow delete: if isValidId(userId) && isOwner(userId);
+    }
+
+    match /conversations/{convId} {
+      allow get: if isValidId(convId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(convId) && isSignedIn() && isValidConversation(incoming());
+      allow update: if isValidId(convId) && isSignedIn() && existing().ownerId == request.auth.uid && isValidConversation(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'style', 'language', 'messageCount', 'updatedAt']);
+      allow delete: if isValidId(convId) && isSignedIn() && existing().ownerId == request.auth.uid;
+
+      match /messages/{msgId} {
+        allow get: if isValidId(convId) && isValidId(msgId) && isSignedIn()
+          && get(/databases/$(database)/documents/conversations/$(convId)).data.ownerId == request.auth.uid;
+        allow list: if isSignedIn()
+          && get(/databases/$(database)/documents/conversations/$(convId)).data.ownerId == request.auth.uid;
+        allow create: if isValidId(convId) && isValidId(msgId) && isSignedIn()
+          && get(/databases/$(database)/documents/conversations/$(convId)).data.ownerId == request.auth.uid
+          && isValidMessage(incoming());
+        allow update: if false;
+        allow delete: if isValidId(convId) && isValidId(msgId) && isSignedIn()
+          && get(/databases/$(database)/documents/conversations/$(convId)).data.ownerId == request.auth.uid;
+      }
+    }
+
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(projectId) && isSignedIn() && isValidProject(incoming());
+      allow update: if isValidId(projectId) && isSignedIn() && existing().ownerId == request.auth.uid && isValidProject(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'summary', 'payload']);
+      allow delete: if isValidId(projectId) && isSignedIn() && existing().ownerId == request.auth.uid;
+    }
+
+    match /supportTickets/{ticketId} {
+      allow get: if isValidId(ticketId) && isSignedIn() && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+      allow create: if isValidId(ticketId) && isSignedIn() && isValidTicket(incoming()) && incoming().status == 'open';
+      allow update: if false;
+      allow delete: if isValidId(ticketId) && isSignedIn() && existing().ownerId == request.auth.uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

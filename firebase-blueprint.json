@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and credit/plan state for Singapore AI.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "plan": { "type": "string", "enum": ["free", "plus", "pro", "premium", "business", "enterprise"] },
+        "credits": { "type": "number" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "zh", "ms", "ta"] },
+        "preferredTheme": { "type": "string", "enum": ["dark", "light"] },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "plan", "credits", "role"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Saved multi-turn AI chat conversation owned by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "style": { "type": "string", "maxLength": 40 },
+        "language": { "type": "string", "maxLength": 12 },
+        "messageCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "messageCount"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single message inside a user's conversation subcollection.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant", "system"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 60000 },
+        "provider": { "type": "string", "maxLength": 80 },
+        "model": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "role", "content"]
+    },
+    "ProjectRecord": {
+      "title": "ProjectRecord",
+      "description": "Saved App Builder, Game Studio, or Document project metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "enum": ["app", "game", "document", "research", "svg"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "payload": { "type": "string", "maxLength": 400000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "kind", "title", "payload"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer support, bug report, or feature request submitted by a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["support", "bug", "feature", "billing", "privacy"] },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["open", "reviewing", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "category", "subject", "message", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "User-private profile and account settings (owner-only read/write; role immutable by user)."
+    },
+    "/conversations/{convId}": {
+      "schema": { "$ref": "Conversation" },
+      "description": "User-owned AI chat conversations."
+    },
+    "/conversations/{convId}/messages/{msgId}": {
+      "schema": { "$ref": "ChatMessage" },
+      "description": "Messages belonging to a user-owned conversation."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "ProjectRecord" },
+      "description": "Saved apps, games, documents, research reports, and layered SVGs."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "SupportTicket" },
+      "description": "User-submitted support, bug, feature, billing, and privacy requests."
+    }
+  }
+}

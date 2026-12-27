@@ -1,0 +1,500 @@
+{
+  "version": 4,
+  "createdAt": "2026-12-23T14:51:09.767Z",
+  "updatedAt": "2026-12-27T14:00:49.439Z",
+  "metrics": {
+    "requestsTotal": 86,
+    "chatRequests": 2,
+    "researchRequests": 0,
+    "studioRequests": 2,
+    "errorsTotal": 2
+  },
+  "users": [
+    {
+      "id": "usr-db22113758c7",
+      "email": "smoke-test-1798037495243@apexnova.local",
+      "displayName": "smoke-test-1798037495243",
+      "passwordHash": "a2a120669b9c4dedf76dc852987e6de88f9835dece14ad1ccf58e19b556febfaa58b59017afaa1e32aecfe0d68d56b37926d9d8fc0e174147ede495f7f31d7ac",
+      "passwordSalt": "5fc144c5e533d5173a18e6cd02df95bc",
+      "role": "user",
+      "plan": "free",
+      "credits": 100,
+      "createdAt": "2026-12-23T14:51:35.421Z",
+      "updatedAt": "2026-12-23T14:51:35.730Z",
+      "lastLoginAt": "2026-12-23T14:51:35.730Z"
+    }
+  ],
+  "pendingUpiOrders": [],
+  "verifiedOrders": [],
+  "activeSubscriptions": [],
+  "projects": [],
+  "conversations": [],
+  "supportTickets": [
+    {
+      "id": "TKT-0BD499",
+      "userId": "usr-db22113758c7",
+      "email": "smoke-test-1798037495243@apexnova.local",
+      "category": "billing",
+      "subject": "Smoke test ticket",
+      "message": "Checking persistence",
+      "status": "open",
+      "createdAt": "2026-12-23T14:51:35.903Z"
+    }
+  ],
+  "auditEvents": [
+    {
+      "time": "2026-12-27T14:00:06.668Z",
+      "action": "reward-redeemed",
+      "detail": "guest:30dc341b91593015a8d5 redeemed theme-mangrove-mist"
+    },
+    {
+      "time": "2026-12-23T14:51:57.807Z",
+      "action": "upi-intent",
+      "detail": "Created UPI QR SGA-3ECA2DAA for sub-nano-monthly (₹25) -> ApexNova Games"
+    },
+    {
+      "time": "2026-12-23T14:51:35.904Z",
+      "action": "ticket-created",
+      "detail": "TKT-0BD499 (billing) from smoke-test-1798037495243@apexnova.local"
+    },
+    {
+      "time": "2026-12-23T14:51:35.896Z",
+      "action": "upi-intent",
+      "detail": "Created UPI QR SGA-EC6209B7 for sub-nano-monthly (₹25) -> ApexNova Games"
+    },
+    {
+      "time": "2026-12-23T14:51:35.839Z",
+      "action": "upi-intent",
+      "detail": "Created UPI QR SGA-B2CC95E2 for sub-sovereign-monthly (₹8000) -> ApexNova Games"
+    },
+    {
+      "time": "2026-12-23T14:51:35.730Z",
+      "action": "user-login",
+      "detail": "Signed in user smoke-test-1798037495243@apexnova.local"
+    },
+    {
+      "time": "2026-12-23T14:51:35.421Z",
+      "action": "user-register",
+      "detail": "Registered user smoke-test-1798037495243@apexnova.local"
+    }
+  ],
+  "apiKeys": [],
+  "usageEvents": [
+    {
+      "time": "2026-12-27T14:00:49.089Z",
+      "endpoint": "/rewards/checkin",
+      "method": "POST",
+      "status": 200,
+      "latencyMs": 2
+    },
+    {
+      "time": "2026-12-27T14:00:45.882Z",
+      "endpoint": "/rewards/state",
+      "method": "GET",
+      "status": 304,
+      "latencyMs": 2
+    },
+    {
+      "time": "2026-12-27T14:00:45.880Z",
+      "endpoint": "/rewards/catalog",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 4
+    },
+    {
+      "time": "2026-12-27T14:00:30.241Z",
+      "endpoint": "/rewards/state",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 1
+    },
+    {
+      "time": "2026-12-27T14:00:30.240Z",
+      "endpoint": "/models/status",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 2
+    },
+    {
+      "time": "2026-12-27T14:00:30.238Z",
+      "endpoint": "/config/public",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 1
+    },
+    {
+      "time": "2026-12-27T14:00:06.712Z",
+      "endpoint": "/admin/monetisation",
+      "method": "GET",
+      "status": 401,
+      "latencyMs": 2
+    },
+    {
+      "time": "2026-12-27T14:00:06.703Z",
+      "endpoint": "/rewards/verify-ad",
+      "method": "POST",
+      "status": 400,
+      "latencyMs": 4
+    },
+    {
+      "time": "2026-12-27T14:00:06.695Z",
+      "endpoint": "/rewards/challenge",
+      "method": "POST",
+      "status": 403,
+      "latencyMs": 3
+    },
+    {
+      "time": "2026-12-27T14:00:06.689Z",
+      "endpoint": "/rewards/challenge",
+      "method": "POST",
+      "status": 503,
+      "latencyMs": 3
+    },
+    {
+      "time": "2026-12-27T14:00:06.676Z",
+      "endpoint": "/rewards/redeem-xp",
+      "method": "POST",
+      "status": 409,
+      "latencyMs": 2
+    },
+    {
+      "time": "2026-12-27T14:00:06.669Z",
+      "endpoint": "/rewards/redeem-xp",
+      "method": "POST",
+      "status": 200,
+      "latencyMs": 4
+    },
+    {
+      "time": "2026-12-27T14:00:06.660Z",
+      "endpoint": "/rewards/explore-xp",
+      "method": "POST",
+      "status": 200,
+      "latencyMs": 8
+    },
+    {
+      "time": "2026-12-27T14:00:06.641Z",
+      "endpoint": "/rewards/checkin",
+      "method": "POST",
+      "status": 409,
+      "latencyMs": 2
+    },
+    {
+      "time": "2026-12-27T14:00:06.632Z",
+      "endpoint": "/rewards/checkin",
+      "method": "POST",
+      "status": 200,
+      "latencyMs": 3
+    },
+    {
+      "time": "2026-12-27T14:00:06.608Z",
+      "endpoint": "/rewards/state",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 5
+    },
+    {
+      "time": "2026-12-27T14:00:06.592Z",
+      "endpoint": "/rewards/catalog",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 7
+    },
+    {
+      "time": "2026-12-27T14:00:06.579Z",
+      "endpoint": "/config/public",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 5
+    },
+    {
+      "time": "2026-12-27T13:47:56.412Z",
+      "endpoint": "/models/status",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 2
+    },
+    {
+      "time": "2026-12-27T13:47:56.304Z",
+      "endpoint": "/config/public",
+      "method": "GET",
+      "status": 304,
+      "latencyMs": 5
+    },
+    {
+      "time": "2026-12-23T17:14:14.100Z",
+      "endpoint": "/config/public",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 1
+    },
+    {
+      "time": "2026-12-23T17:14:14.098Z",
+      "endpoint": "/models/status",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 3
+    },
+    {
+      "time": "2026-12-23T17:10:36.612Z",
+      "endpoint": "/models/status",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 1
+    },
+    {
+      "time": "2026-12-23T17:10:36.611Z",
+      "endpoint": "/config/public",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 1
+    },
+    {
+      "time": "2026-12-23T17:09:54.051Z",
+      "endpoint": "/models/status",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 1
+    },
+    {
+      "time": "2026-12-23T17:09:54.050Z",
+      "endpoint": "/config/public",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 1
+    },
+    {
+      "time": "2026-12-23T17:07:12.927Z",
+      "endpoint": "/models/status",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 1
+    },
+    {
+      "time": "2026-12-23T17:07:12.926Z",
+      "endpoint": "/config/public",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 2
+    },
+    {
+      "time": "2026-12-23T17:06:12.723Z",
+      "endpoint": "/models/status",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 2
+    },
+    {
+      "time": "2026-12-23T17:06:12.720Z",
+      "endpoint": "/config/public",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 4
+    },
+    {
+      "time": "2026-12-23T17:03:22.402Z",
+      "endpoint": "/models/status",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 1
+    },
+    {
+      "time": "2026-12-23T17:03:22.400Z",
+      "endpoint": "/config/public",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 3
+    },
+    {
+      "time": "2026-12-23T16:52:40.090Z",
+      "endpoint": "/generate-video",
+      "method": "POST",
+      "status": 500,
+      "latencyMs": 14009
+    },
+    {
+      "time": "2026-12-23T16:52:26.066Z",
+      "endpoint": "/generate-image",
+      "method": "POST",
+      "status": 402,
+      "latencyMs": 13406
+    },
+    {
+      "time": "2026-12-23T16:41:34.302Z",
+      "endpoint": "/models/status",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 1
+    },
+    {
+      "time": "2026-12-23T16:41:34.300Z",
+      "endpoint": "/config/public",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 2
+    },
+    {
+      "time": "2026-12-23T16:40:48.874Z",
+      "endpoint": "/models/status",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 1
+    },
+    {
+      "time": "2026-12-23T16:40:48.873Z",
+      "endpoint": "/config/public",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 2
+    },
+    {
+      "time": "2026-12-23T16:39:21.143Z",
+      "endpoint": "/developer/keys/key_0bd032f276a9",
+      "method": "DELETE",
+      "status": 200,
+      "latencyMs": 2
+    },
+    {
+      "time": "2026-12-23T16:39:14.429Z",
+      "endpoint": "/developer/keys",
+      "method": "POST",
+      "status": 201,
+      "latencyMs": 6
+    },
+    {
+      "time": "2026-12-23T16:38:50.934Z",
+      "endpoint": "/models/status",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 2
+    },
+    {
+      "time": "2026-12-23T16:38:50.932Z",
+      "endpoint": "/config/public",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 3
+    },
+    {
+      "time": "2026-12-23T16:36:35.489Z",
+      "endpoint": "/models/status",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 2
+    },
+    {
+      "time": "2026-12-23T16:36:35.487Z",
+      "endpoint": "/config/public",
+      "method": "GET",
+      "status": 200,
+      "latencyMs": 2
+    },
+    {
+      "time": "2026-12-23T16:36:01.395Z",
+      "endpoint": "/chat",
+      "method": "POST",
+      "status": 403,
+      "latencyMs": 2
+    },
+    {
+      "time": "2026-12-23T16:36:01.389Z",
+      "endpoint": "/chat",
+      "method": "POST",
+      "status": 403,
+      "latencyMs": 8
+    },
+    {
+      "time": "2026-12-23T16:36:01.378Z",
+      "endpoint": "/v1/status",
+      "method": "GET",
+      "status": 401,
+      "latencyMs": 1
+    },
+    {
+      "time": "2026-12-23T16:36:01.376Z",
+      "endpoint": "/developer/keys/key_2bd8ed668a19",
+      "method": "DELETE",
+      "status": 200,
+      "latencyMs": 2
+    },
+    {
+      "time": "2026-12-23T16:36:01.367Z",
+      "endpoint": "/v1/status",
+      "method": "GET",
+      "status": 401,
+      "latencyMs": 1
+    },
+    {
+      "time": "2026-12-23T16:36:01.363Z",
+      "endpoint": "/developer/keys",
+      "method": "POST",
+      "status": 201,
+      "latencyMs": 3
+    },
+    {
+      "time": "2026-12-23T16:36:01.356Z",
+      "endpoint": "/developer/keys",
+      "method": "POST",
+      "status": 403,
+      "latencyMs": 6
+    }
+  ],
+  "rewardAccounts": [],
+  "rewardChallenges": [],
+  "monetisationEvents": [
+    {
+      "id": "me_4e0368ee00",
+      "time": "2026-12-27T14:00:49.088Z",
+      "platform": "web",
+      "event": "reward_granted",
+      "placement": "daily-checkin",
+      "detail": "+25 XP (streak 1)"
+    },
+    {
+      "id": "me_1a5449a356",
+      "time": "2026-12-27T14:00:37.979Z",
+      "platform": "web",
+      "event": "consent_non_personalized",
+      "placement": "consent-banner"
+    },
+    {
+      "id": "me_2bd4412a60",
+      "time": "2026-12-27T14:00:34.740Z",
+      "platform": "web",
+      "event": "adsense_script_loaded",
+      "placement": "head",
+      "detail": "client=ca-pub-3576465233830947"
+    },
+    {
+      "id": "me_62a0f38297",
+      "time": "2026-12-27T14:00:06.695Z",
+      "platform": "android",
+      "event": "rewarded_rejected",
+      "placement": "credits-5",
+      "detail": "Web rewarded ads excluded on native platforms"
+    },
+    {
+      "id": "me_447d46f9cd",
+      "time": "2026-12-27T14:00:06.688Z",
+      "platform": "web",
+      "event": "rewarded_unavailable",
+      "placement": "credits-5",
+      "detail": "GAM rewarded unit or SSV secret not configured"
+    },
+    {
+      "id": "me_4664f82277",
+      "time": "2026-12-27T14:00:06.668Z",
+      "platform": "web",
+      "event": "reward_granted",
+      "placement": "theme-mangrove-mist",
+      "detail": "Source: xp"
+    },
+    {
+      "id": "me_81c37c56d7",
+      "time": "2026-12-27T14:00:06.630Z",
+      "platform": "web",
+      "event": "reward_granted",
+      "placement": "daily-checkin",
+      "detail": "+25 XP (streak 1)"
+    }
+  ]
+}

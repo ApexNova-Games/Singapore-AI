@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Singapore AI | ApexNova Games</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #080E1A; color: #E2E8F0; margin: 0; line-height: 1.7; }
+      header { background: #0D1526; border-bottom: 1px solid rgba(148,163,184,0.2); padding: 1.25rem 1.5rem; }
+      .wrap { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+      a { color: #FB7185; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      h1 { font-size: 2rem; color: #FFFFFF; margin: 0 0 0.5rem; }
+      h2 { font-size: 1.25rem; color: #FFFFFF; margin-top: 2rem; border-bottom: 1px solid rgba(148,163,184,0.18); padding-bottom: 0.4rem; }
+      .meta { color: #94A3B8; font-size: 0.9rem; }
+      .card { background: #0F1A2F; border: 1px solid rgba(148,163,184,0.2); border-radius: 12px; padding: 1.25rem; margin: 1.5rem 0; }
+      ul { padding-left: 1.25rem; }
+      li { margin-bottom: 0.4rem; }
+      footer { border-top: 1px solid rgba(148,163,184,0.2); padding: 1.5rem; text-align: center; color: #94A3B8; font-size: 0.85rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div style="max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;">
+        <a href="/" style="color:#fff;font-weight:700;font-size:1.05rem;">← Back to Singapore AI</a>
+        <span style="color:#94A3B8;font-size:0.85rem;">Developed by ApexNova Games</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective Date: December 23, 2026 · Operator: ApexNova Games · Product: Singapore AI</p>
+
+      <div class="card">
+        <strong>Independent Product Notice:</strong> Singapore AI is an independent commercial technology platform developed, owned, and operated by <strong>ApexNova Games</strong>. It is not affiliated with, endorsed by, or operated by the Government of Singapore or any statutory board.
+      </div>
+
+      <h2>1. Information We Collect</h2>
+      <ul>
+        <li><strong>Guest Mode Data:</strong> Conversations, preferences, and local projects created while signed out are stored in your browser's localStorage and sent only to our backend API to fulfill your AI requests.</li>
+        <li><strong>Account Data (When You Sign In):</strong> If you authenticate using Google Sign-In via Firebase Authentication, we process your Firebase user ID, display name, email address, and profile photo URL.</li>
+        <li><strong>Prompts, Files &amp; Media:</strong> Text prompts, uploaded documents (PDF, DOCX, XLSX, PPTX, TXT, CSV), images, and audio you submit are transmitted over HTTPS to our backend server and forwarded to the selected third-party AI model provider to generate responses.</li>
+        <li><strong>Technical Logs:</strong> Standard server operational metrics (request path, latency, status code, rate-limiting IP bucket in transient memory) are used for reliability and abuse prevention.</li>
+        <li><strong>Marketplace &amp; Orders:</strong> Order metadata and transaction references when a live payment gateway is configured. Singapore AI does not store raw payment card numbers or UPI PINs.</li>
+      </ul>
+
+      <h2>2. Third-Party Processors &amp; AI Providers</h2>
+      <p>To deliver real AI functionality, relevant prompt content may be processed by whichever configured provider fulfills your request:</p>
+      <ul>
+        <li><strong>Google Gemini API</strong> (text, multimodal, grounding, embeddings, speech, and research when enabled).</li>
+        <li><strong>OpenRouter / OpenAI</strong> (when configured by the operator and selected by the router or failover chain).</li>
+        <li><strong>Google Firebase (Authentication &amp; Cloud Firestore)</strong> for optional cloud sign-in and saving user-owned records.</li>
+        <li><strong>Payment Processors</strong> (when enabled by the operator for commercial billing: e.g. UPI-supported gateways for eligible web users, Stripe/card processors, or Google Play Billing on Android builds).</li>
+      </ul>
+
+      <h2>3. Storage, Security &amp; Encryption Disclosure</h2>
+      <p>Data in transit is transmitted over HTTPS/TLS in hosted environments. Server-side API keys and secrets are kept exclusively in environment variables and never embedded into client bundles. We do <strong>not</strong> claim end-to-end zero-knowledge encryption for AI prompts, because AI providers must process prompt content to generate responses. Likewise, we do not claim formal external security certifications unless obtained and published.</p>
+
+      <h2>4. International Data Transfers</h2>
+      <p>Third-party AI providers and cloud infrastructure (including Google Cloud / Firebase, OpenRouter, and OpenAI) may process data on servers located outside Singapore depending on region and routing.</p>
+
+      <h2>5. Retention &amp; Singapore PDPA Rights</h2>
+      <p>Consistent with Singapore's Personal Data Protection Act (PDPA), you may request access, correction, export, or deletion of your personal data:</p>
+      <ul>
+        <li><strong>Guest Users:</strong> Clear local history directly from Account Settings or by clearing browser storage.</li>
+        <li><strong>Signed-In Users:</strong> Export your conversations or request full account and Firestore record deletion directly inside <strong>Account &gt; Data &amp; Privacy</strong>, or contact the operator below.</li>
+      </ul>
+
+      <h2>6. Web Advertising, Google AdSense &amp; Consent (Web Version Only)</h2>
+      <p>On the <strong>website/web version only</strong>, Singapore AI integrates <strong>Google AdSense</strong> (publisher ID <code>ca-pub-3576465233830947</code>, verified via <code>/ads.txt</code>) on public exploration, Singapore information, wildlife/biome, and discovery pages. Advertisements are never placed over active chat composers, gameplay, or critical controls.</p>
+      <ul>
+        <li><strong>Platform Separation:</strong> Google AdSense scripts and AdSense-based rewards are <strong>physically excluded at build time</strong> from Google Play Android and Apple App Store iOS app builds.</li>
+        <li><strong>Cookies &amp; Identifiers:</strong> Third-party vendors, including Google, may use cookies or similar technologies to serve ads based on prior visits where permitted by your consent choice and applicable law. Users may manage personalised ad preferences via Google's <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Ads Settings</a> or inside Singapore AI's consent banner / Account Settings.</li>
+        <li><strong>Rewarded Ads Separation:</strong> Ordinary Google AdSense display ads and clicks are <strong>never</strong> used to grant rewards. Optional rewarded ads require a separate Google Ad Manager (GPT) rewarded ad unit with server-side verification (SSV); when unconfigured, rewarded ads are clearly marked unavailable.</li>
+        <li><strong>Rewards Wallet Data:</strong> To prevent duplicate claims, enforce daily limits, and track reward expiry, we store exploration XP, unlocked reward IDs, timestamps, and an opaque hashed session/account identifier (no unnecessary personal data).</li>
+      </ul>
+
+      <h2>7. Cookies &amp; Local Storage</h2>
+      <p>We use browser localStorage for theme preference, active unlocked theme skin, language preference, ad consent preference (<code>sg_ai_ad_consent_v1</code>), an opaque guest rewards wallet ID (<code>sg_ai_wallet_id_v1</code>), guest conversation history, saved drafts, and UI state. Firebase Authentication may store session tokens in browser storage or IndexedDB.</p>
+
+      <h2>8. Contact</h2>
+      <p>For privacy inquiries or PDPA data requests, use the Support form inside the Singapore AI application (<strong>Account → Support</strong>). Contact email and business address should be updated by the operator prior to public commercial launch.</p>
+    </main>
+    <footer>
+      Singapore AI · Intelligence Beyond Boundaries · Developed by ApexNova Games · <a href="/terms">Terms &amp; Conditions</a>
+    </footer>
+  </body>
+</html>

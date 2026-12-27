@@ -1,0 +1,6 @@
+{
+  "name": "Singapore AI",
+  "description": "Intelligence Beyond Boundaries. Developed by ApexNova Games — a world-class Singapore-focused AI platform with multi-model chat, Singapore Intelligence Engine, research, creative studios, app & game builders, document exports, marketplace, and 3D XR spatial showcase.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
